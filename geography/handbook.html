@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 北京高考地理 · 冲刺手册（北京卷）</title>
+<style>
+:root{
+  --ink:#1b1b1b; --ink2:#4a4a4a; --ink3:#7d7d7d;
+  --bg:#faf8f4; --card:#ffffff; --line:#e3e0d8; --soft:#f1efe8;
+  --accent:#1c5a53; --accent-soft:#e8f0ee; --warn:#a94a22; --warn-soft:#fbeee6;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px;line-height:1.72}
+.wrap{max-width:1040px;margin:0 auto;padding:46px 28px 80px}
+h1,h2,h3{font-family:"Songti SC","STSong","SimSun",serif;font-weight:700;letter-spacing:.01em}
+h1{font-size:33px;line-height:1.3;margin:0 0 10px}
+h2{font-size:22px;margin:0}
+h3{font-size:16px;margin:0}
+.sub{color:var(--ink2);font-size:14px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}
+.meta span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--ink2)}
+.meta b{color:var(--accent);font-weight:600}
+section{margin-top:52px;padding-top:24px;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.sec-no{font-family:"Songti SC",serif;font-size:13px;color:var(--accent);letter-spacing:.12em}
+.lead{color:var(--ink2);font-size:14px;margin:-4px 0 18px;max-width:820px}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.verdict div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.verdict b{display:block;font-size:13px;color:var(--accent);letter-spacing:.06em;margin-bottom:6px;font-weight:600}
+.verdict p{margin:0;font-size:13.5px;line-height:1.7}
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13.5px}
+.tbl th{background:var(--soft);text-align:left;font-weight:600;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl .yr{font-weight:600;color:var(--accent);white-space:nowrap}
+.tbl .act{color:var(--warn);white-space:nowrap;font-size:12.5px}
+.tbl .wk{white-space:nowrap;color:var(--ink3);font-variant-numeric:tabular-nums}
+.tbl .dt{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl .hard{font-size:12.5px;color:var(--ink2);min-width:170px}
+.phase td{background:var(--accent-soft);font-weight:600;color:var(--accent);font-size:13.5px}
+.note{font-size:12.5px;color:var(--ink3);margin-top:10px}
+ol.infer{margin:0;padding:0;list-style:none;counter-reset:i}
+ol.infer li{counter-increment:i;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px 12px 52px;position:relative;margin-bottom:10px}
+ol.infer li::before{content:counter(i);position:absolute;left:17px;top:13px;font-family:"Songti SC",serif;font-size:19px;color:var(--accent);line-height:1}
+ol.infer li b{display:block;font-size:14.5px;margin-bottom:2px}
+ol.infer li p{margin:0;font-size:13.5px;color:var(--ink2)}
+ol.infer li .do{display:inline-block;margin-top:6px;font-size:12.5px;color:var(--warn);background:var(--warn-soft);border-radius:6px;padding:2px 10px}
+.daily{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:0 0 20px}
+.daily div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.daily b{font-size:12.5px;color:var(--accent);letter-spacing:.06em;display:block;margin-bottom:6px}
+.daily ul{margin:0;padding-left:17px;font-size:13px;color:var(--ink2)}
+.daily li{margin-bottom:2px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px 14px}
+.card-h{display:flex;align-items:baseline;gap:9px;margin-bottom:8px}
+.card-h .num{font-family:"Songti SC",serif;font-size:19px;color:var(--accent);line-height:1}
+.card-h .kind{margin-left:auto;font-size:11.5px;color:var(--ink3);border:1px solid var(--line);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.card p{margin:0 0 6px;font-size:13px;line-height:1.68}
+.card p:last-child{margin-bottom:0}
+.card p b{display:inline-block;width:2.6em;font-weight:600;color:var(--accent);font-size:12px}
+.card .ev b{color:var(--ink3)}
+.card .ev{color:var(--ink2);font-size:12.5px}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.grade div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.grade b{font-size:12.5px;color:var(--accent);letter-spacing:.06em;display:block;margin-bottom:8px}
+.grade p{margin:0 0 7px;font-size:13px}
+.grade p:last-child{margin-bottom:0}
+.grade code{font-family:inherit;background:var(--soft);border-radius:4px;padding:1px 6px;font-size:12.5px}
+.check{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.check ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:7px 26px}
+.check li{font-size:13px;color:var(--ink2);padding-left:24px;position:relative}
+.check li::before{content:"";position:absolute;left:0;top:5px;width:13px;height:13px;border:1px solid var(--ink3);border-radius:3px}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+@media (max-width:820px){
+  .verdict,.cards,.grade,.daily,.check ul{grid-template-columns:1fr}
+  h1{font-size:26px}.wrap{padding:30px 18px 60px}
+  .tbl{display:block;overflow-x:auto}
+}
+@media print{
+  body{background:#fff;font-size:12px}
+  .wrap{max-width:none;padding:0}
+  section{page-break-inside:avoid;margin-top:26px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>2027 北京高考地理<br>冲刺手册（北京卷）</h1>
+<p class="sub">只处理要想一下才能答对的考点。纯记忆部分交给 8 分钟播客。</p>
+<div class="meta">
+  <span>基准日 <b>2026-12-26</b></span>
+  <span>高考 <b>2027-06-07 周一</b></span>
+  <span>倒计时 <b>164 天</b></span>
+  <span>北京卷 <b>100 分 / 90 分钟</b></span>
+  <span>结构 <b>15 选择 45 分 + 5 综合 55 分</b></span>
+  <span>图表 <b>11–13 幅</b></span>
+</div>
+
+<div class="verdict">
+  <div><b>题号是固定的</b><p>16 题＝小流域研学（三年不变）；17–18 题＝区域综合；19 题＝产业故事情境；20 题＝论述。按题号练，比按章节练省一半时间。</p></div>
+  <div><b>三样东西连续三年考</b><p>海平面气压图判天气（24·7、25·8、26·5–6）；地质地貌素描剖面（24·9–10、25·9–10、26·7–8）；小流域研学设计（16 题）。</p></div>
+  <div><b>教材是题源，不是背景</b><p>2025 直接搬东非高原动物迁移、主体功能区；2024 搬普托拉纳、世园会造景考河流与省会。教材活动栏要过一遍。</p></div>
+</div>
+
+<section>
+  <div class="sec-head"><span class="sec-no">01</span><h2>北京卷的骨架</h2></div>
+  <table class="tbl">
+    <thead><tr><th>题号</th><th>功能</th><th>2024</th><th>2025</th><th>2026</th></tr></thead>
+    <tbody>
+      <tr><td>1–3</td><td>生活情境 + 传统文化 + 主干概念</td><td>红花草木染 + 二十四节气</td><td>金银花 + 二十四节气 + 种植范围变化</td><td>北京交通干道月季花带 + 康养选址</td></tr>
+      <tr><td>4–8</td><td>图表判读（气压图、景观图、统计图）</td><td>7 局部气压图判天气</td><td>6 乡村景观模式图；8 气压图推天气</td><td>5–6 气压图（前后一周时空变化）</td></tr>
+      <tr><td>9–10</td><td>地质剖面 / 创新图像</td><td>野外地质剖面素描，推地质时序</td><td>野外勘探地质剖面，地层顺序</td><td>曲线图 + 功能分区示意图组图</td></tr>
+      <tr><td>11–15</td><td>区域认知、区域划分、地带性</td><td>11–12 区域划分；13–15 墨西哥</td><td>11–12 三类区域辨析；13–14 东非高原；15 主体功能区</td><td>11–12 污染物扩散；13–14 鼎湖山</td></tr>
+      <tr><td>16</td><td>小流域研学：比较、实验、绘图</td><td>滹沱河：水库功能二选一、水情监测框图</td><td>水土流失：林地/坡耕地二选一、旱情监测框架</td><td>山西三川河：水资源用途对比、坡地集水试验绘图</td></tr>
+      <tr><td>17–18</td><td>区域综合（国内流域 / 国外）</td><td>哈萨克斯坦；普托拉纳保护区</td><td>加勒比水产培训；雪峰山民居</td><td>西非城市与土壤；土耳其科尼亚盆地塌陷</td></tr>
+      <tr><td>19</td><td>产业故事情境，三问递进</td><td>苦竹→竹笛：资源利用→集聚→持续发展</td><td>广交会：选址→迁移影响→民企创新</td><td>民权县制冷：承接条件→高铁评价</td></tr>
+      <tr><td>20</td><td>论述题：观点 + 多维论据 + 实例</td><td>交通枢纽与区域发展</td><td>种质资源保护与国家安全</td><td>生态环境法典的地理意义</td></tr>
+    </tbody>
+  </table>
+  <p class="note">数据来源：北京市 2024、2025、2026 年等级考地理卷试题评析（北京教育考试院、基教研专家）。表内题号为卷面题号。</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-no">02</span><h2>由三年真题推出的 2027 六条</h2></div>
+  <ol class="infer">
+    <li><b>16 题还是小流域研学，且必有一个「动手」小问</b><p>2024 画水情监测框图，2025 画旱情监测框架，2026 画集水量统计图。三年都要求考生自己画或设计，不是答题。</p><span class="do">每周画一张：框图或统计图，要素齐、箭头对、标注全。</span></li>
+    <li><b>天气系统（海平面气压图）不会缺席</b><p>三年都考，且 2026 从「判天气」升级为「前后一周、不同地区」的时空变化。</p><span class="do">练法：拿一张气压图，说出 3 天内某地风向、气温、天气的变化过程。</span></li>
+    <li><b>地质地貌素描剖面仍是硬骨头</b><p>三年都出 2–3 题，考岩层新老、褶皱断层先后、内外力作用。2026 还要求结合岩石圈物质循环。</p><span class="do">只练一件事：在剖面图上按「沉积—褶皱—断层—侵入—侵蚀」排时序。</span></li>
+    <li><b>教材活动与案例的迁移题会继续出</b><p>2025 东非高原动物迁移、主体功能区；2024 普托拉纳、世园会造景考河流与省会。命题人明说「回归课堂、回归教材」。</p><span class="do">过教材「活动、案例、问题研究」三栏，每栏记一条可迁移的结论。</span></li>
+    <li><b>二选一与开放论述是稳定送分点，也是失分点</b><p>2024 两水库任选其一，2025 林地/坡耕地任选其一；20 题三年都是论述。给分看观点、维度、实例、逻辑，不看字数。</p><span class="do">20 题每周写一篇 200 字框架：3 个分论点 + 1 个实例 + 1 句结论。</span></li>
+    <li><b>情境锁定首都与国家战略</b><p>北京用电与新疆光伏错峰、种业之都、花园城市月季、国家级交通枢纽、京津冀协同、黄河流域、生态环境法典。</p><span class="do">每个主题备 1 条原理链 + 1 个北京实例，不背口号。</span></li>
+  </ol>
+  <p class="note">推断依据：北京卷连续三年「题型结构、分值配比、设问方式与往年基本保持一致」，且明示「延续多年图文并茂、情境鲜活的经典特色」。变化只在素材与呈现形式，不在题型。</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-no">03</span><h2>23 周时间表（按北京卷限时）</h2></div>
+  <div class="daily">
+    <div><b>整卷时间分配（90 分钟）</b>
+      <ul>
+        <li>15 道选择：20–25 分钟，平均 1.5 分钟/题</li>
+        <li>16–19 题：各 10–12 分钟，共约 45 分钟</li>
+        <li>20 题论述：12–15 分钟，先列框架再写</li>
+        <li>留 5 分钟检查，不回头改第一直觉的选项</li>
+      </ul>
+    </div>
+    <div><b>每周硬指标</b>
+      <ul>
+        <li>1 组 15 题限时选择（25 分钟内）</li>
+        <li>2 道综合题精写（按题号功能各练 1 道）</li>
+        <li>1 张自己画的图（框图或统计图）</li>
+        <li>1 次 30 分钟错题回看</li>
+      </ul>
+    </div>
+    <div><b>每天 35 分钟</b>
+      <ul>
+        <li>10 分钟：给 3 道题的设问标动作（①到⑨）</li>
+        <li>20 分钟：精做 1 道综合题，写完自批</li>
+        <li>5 分钟：错题本写一行「错因 → 动作」</li>
+      </ul>
+    </div>
+  </div>
+
+  <table class="tbl">
+    <thead><tr><th>周</th><th>日期</th><th>主攻</th><th>本周硬指标 / 验收</th></tr></thead>
+    <tbody>
+      <tr class="phase"><td colspan="4">阶段一　定位期　2 周　12/26 – 1/8　目标：知道自己在哪个题号上丢分</td></tr>
+      <tr><td class="wk">W1</td><td class="dt">12/26–1/1</td><td>限时做 2026、2025 北京卷；只对答案不查解析，按题号统计丢分</td><td class="hard">2 套限时；丢分表按题号排</td></tr>
+      <tr><td class="wk">W2</td><td class="dt">1/2–1/8</td><td>逐题归因到九类动作；抄 3 条评分细则，看北京卷分是怎么给的</td><td class="hard">锁定最弱 2 类 + 最弱 2 个题号</td></tr>
+
+      <tr class="phase"><td colspan="4">阶段二　动作专项　9 周　1/11 – 3/14　每周一类动作，真题全部用北京卷</td></tr>
+      <tr><td class="wk">W3</td><td class="dt">1/11–1/17</td><td>① 因果链还原：地质时序、湖泊演化、盐碱化、塌陷</td><td class="hard">6 条完整链条，不跳步</td></tr>
+      <tr><td class="wk">W4</td><td class="dt">1/18–1/24</td><td>② 条件与主导：农业区位、康养选址、集聚条件</td><td class="hard">能说清「为什么不是另一个」</td></tr>
+      <tr><td class="wk">W5</td><td class="dt">1/25–1/31</td><td>③ 尺度转换：小流域、坡面、地块与大区域规律</td><td class="hard">3 个非地带性案例的异常因子</td></tr>
+      <tr><td class="wk">W6</td><td class="dt">2/1–2/7</td><td>④ 对比与差异（春节周，任务减半）：流域上中下游、两区域</td><td class="hard">只做 1 组选择 + 复盘</td></tr>
+      <tr><td class="wk">W7</td><td class="dt">2/8–2/14</td><td>⑤ 区位权衡：产业承接、高铁影响、能源跨区调配</td><td class="hard">有利、不利、变化三层写全</td></tr>
+      <tr><td class="wk">W8</td><td class="dt">2/15–2/21</td><td>⑥ 半定量估算：时间计算、等高线、统计图数值</td><td class="hard">单位与图例零失误</td></tr>
+      <tr><td class="wk">W9</td><td class="dt">2/22–2/28</td><td>⑦ 图表转译：气压图、剖面素描、景观模式图、曲线组图</td><td class="hard">每天一张图，写出「图说了什么」</td></tr>
+      <tr><td class="wk">W10</td><td class="dt">3/1–3/7</td><td>⑧ 开放论证与绘图：20 题论述框架、16 题框图/统计图</td><td class="hard">2 篇论述框架 + 1 张自绘图</td></tr>
+      <tr><td class="wk">W11</td><td class="dt">3/8–3/14</td><td>⑨ 人地协调与国家安全：生态治理、粮食与种质、能源安全</td><td class="hard">每主题一条原理链 + 1 个北京实例</td></tr>
+
+      <tr class="phase"><td colspan="4">阶段三　题号整合　5 周　3/15 – 4/18　按题号功能整组练，每周一套整卷</td></tr>
+      <tr><td class="wk">W12</td><td class="dt">3/15–3/21</td><td>1–10 题：选择题提速到 25 分钟，天气图 + 地质剖面专项</td><td class="hard">整卷 1 套（90 分钟）+ 60 分钟复盘</td></tr>
+      <tr><td class="wk">W13</td><td class="dt">3/22–3/28</td><td>16 题：小流域研学，三问结构（比较→实验/设计→评价）</td><td class="hard">16 题 3 道，含 1 张自绘图</td></tr>
+      <tr><td class="wk">W14</td><td class="dt">3/29–4/4</td><td>17–18 题：区域综合，区域定位 → 要素分析 → 人地关系</td><td class="hard">4 道区域题，定位不超过 30 秒</td></tr>
+      <tr><td class="wk">W15</td><td class="dt">4/5–4/11</td><td>19 题：产业故事情境，按时间阶段拆「变化 + 原因 + 影响」</td><td class="hard">3 道 19 题，时间轴画出来</td></tr>
+      <tr><td class="wk">W16</td><td class="dt">4/12–4/18</td><td>20 题：论述，材料辨析 → 归类梳理 → 观点提炼</td><td class="hard">4 篇论述，每篇 3 论点 1 实例</td></tr>
+
+      <tr class="phase"><td colspan="4">阶段四　北京卷真题回归　4 周　4/19 – 5/16　只做 2022–2026 北京卷</td></tr>
+      <tr><td class="wk">W17</td><td class="dt">4/19–4/25</td><td>近五年 16 题全做，按「比较—实验—评价」重写</td><td class="hard">5 道 + 图 2 张</td></tr>
+      <tr><td class="wk">W18</td><td class="dt">4/26–5/2</td><td>近五年 17–18 题全做，区域定位与要素联系</td><td class="hard">10 道，限时 12 分钟/道</td></tr>
+      <tr><td class="wk">W19</td><td class="dt">5/3–5/9</td><td>近五年 19–20 题全做：产业故事 + 论述</td><td class="hard">10 道，论述全部列框架</td></tr>
+      <tr><td class="wk">W20</td><td class="dt">5/10–5/16</td><td>近五年选择题错题重做 + 气压图、剖面图各 10 张速判</td><td class="hard">选择限时 25 分钟，正确率 ≥ 85%</td></tr>
+
+      <tr class="phase"><td colspan="4">阶段五　收口　3 周　5/17 – 6/6　稳定，不翻车</td></tr>
+      <tr><td class="wk">W21</td><td class="dt">5/17–5/23</td><td>全真模拟 1 次（90 分钟、不查书）+ 错题本第一轮</td><td class="hard">模拟 1 套；错题本过 1/2</td></tr>
+      <tr><td class="wk">W22</td><td class="dt">5/24–5/30</td><td>全真模拟 1 次 + 规范固化：动词、分层、材料引用、绘图标注</td><td class="hard">模拟 1 套；规范卡 1 张</td></tr>
+      <tr><td class="wk">W23</td><td class="dt">5/31–6/6</td><td>6/1 起只回看错题本与论述框架，不做新题；6/5–6/6 轻量保温</td><td class="hard">错题本过完；作息对齐 9:00–10:30 或 14:30–16:00 时段</td></tr>
+    </tbody>
+  </table>
+  <p class="note">北京卷地理考试时段以准考证为准，常见为上午 9:00–10:30 或下午，最后三周把做地理题的时间固定到对应时段。</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-no">04</span><h2>九类动作提点（真题全换北京卷）</h2></div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-h"><span class="num">01</span><h3>因果链还原</h3><span class="kind">过程类</span></div>
+      <p class="ev"><b>真题</b>2024 9–10 地质剖面推时序；2026 7–8 内外力与物质循环；2026 18(2) 喀斯特塌陷；2026 11–12 货轮沉没生态连锁</p>
+      <p><b>信号</b>「说明……的形成过程」「推测……先后顺序」「分析……的影响」</p>
+      <p><b>三步</b>定起点 → 找驱动（内力/外力/气候/人类）→ 排时序</p>
+      <p><b>失分</b>跳步；因果倒置；地质题不先定「岩层新老」就下结论</p>
+    </div>
+    <div class="card">
+      <div class="card-h"><span class="num">02</span><h3>条件与主导因素</h3><span class="kind">判断类</span></div>
+      <p class="ev"><b>真题</b>2026 19(1) 民权县承接制冷产业优势；2026 3 康养基地选址；2025 2 种植范围变化；2024 19(2) 竹笛产业集聚</p>
+      <p><b>信号</b>「主导因素」「优势条件」「限制性」「选址」</p>
+      <p><b>三步</b>列全因子 → 逐项证伪 → 选最不能替代的那个</p>
+      <p><b>失分</b>只答有利不答限制；不引材料里的地名、数据、政策</p>
+    </div>
+    <div class="card">
+      <div class="card-h"><span class="num">03</span><h3>尺度转换</h3><span class="kind">视角类</span></div>
+      <p class="ev"><b>真题</b>2026 16(1) 流域不同地貌区水资源用途差异；2025 11–12 规划/流域/功能三类区域；2025 7 山地垂直地带性</p>
+      <p><b>信号</b>给微观载体问宏观规律；「从……角度」「该区域不同于……」</p>
+      <p><b>三步</b>判尺度 → 大尺度定背景 → 小尺度找异常因子</p>
+      <p><b>失分</b>大尺度结论硬套小尺度；「近年来」与「长期」混答</p>
+    </div>
+    <div class="card">
+      <div class="card-h"><span class="num">04</span><h3>对比与差异</h3><span class="kind">比较类</span></div>
+      <p class="ev"><b>真题</b>2026 16(1) 流域上中下游对比；2026 19(3) 高铁开通对区域发展的作用；2024 14 墨西哥两大半岛；2025 16(1) 林地与坡耕地</p>
+      <p><b>信号</b>「与……相比」「差异」「任选其一说明」</p>
+      <p><b>三步</b>定维度 → 逐项对照 → 归因到具体因子</p>
+      <p><b>失分</b>只描述不归因；二选一题两个都写，只按所选的那个给分</p>
+    </div>
+    <div class="card">
+      <div class="card-h"><span class="num">05</span><h3>区位权衡</h3><span class="kind">高频</span></div>
+      <p class="ev"><b>真题</b>2026 19 民权县制冷；2025 4–5 新疆光伏与北京用电错峰；2025 19 广交会选址与迁移；2024 19 竹笛产业</p>
+      <p><b>信号</b>「分析……的区位条件」「说明……的影响」「评价……」</p>
+      <p><b>三步</b>有利/不利/变化三层 → 多主体（企业、产业链、农户、政府）→ 权衡后给结论</p>
+      <p><b>失分</b>模板罗列「交通便利、市场广阔」；不写对转出地、转入地的双向影响</p>
+    </div>
+    <div class="card">
+      <div class="card-h"><span class="num">06</span><h3>半定量估算</h3><span class="kind">计算类</span></div>
+      <p class="ev"><b>真题</b>2026 16(2) 集水量数据绘图并比较；2026 9–10 城市辐射影响力曲线；2025 8 气压数值判读</p>
+      <p><b>信号</b>给数据、等值线、曲线，问「约」「最接近」「差异」</p>
+      <p><b>三步</b>读图例与单位 → 找极值与递变 → 估算后回代检验</p>
+      <p><b>失分</b>单位换算错；坐标轴不看就下结论；绘图漏标单位与图例</p>
+    </div>
+    <div class="card">
+      <div class="card-h"><span class="num">07</span><h3>图表转译</h3><span class="kind">高频</span></div>
+      <p class="ev"><b>真题</b>2024 7 / 2025 8 / 2026 5–6 海平面气压图；2024 9–10 / 2025 9–10 / 2026 7–8 地质剖面；2025 6 景观模式图；2026 9–10 组图</p>
+      <p><b>信号</b>文字与图不对应；多图组合；景观照、示意图、素描</p>
+      <p><b>三步</b>读图名、图例、坐标 → 翻成一句话 → 回设问</p>
+      <p><b>失分</b>不读图例；把景观示意图当真实地图；只看图不看文字材料</p>
+    </div>
+    <div class="card">
+      <div class="card-h"><span class="num">08</span><h3>开放论证与绘图</h3><span class="kind">表达类</span></div>
+      <p class="ev"><b>真题</b>2026 20 生态环境法典论述；2025 20 种质资源与国家安全；2024 20 交通枢纽与区域发展；2024 16(2) 水情监测框图；2025 16(3) 旱情监测框架</p>
+      <p><b>信号</b>「论述……的地理意义」「设计……框图」「任选其一」「提出建议」</p>
+      <p><b>三步</b>亮观点 → 给依据（实例 + 原理）→ 说限度；绘图＝要素齐、箭头对、标注全</p>
+      <p><b>失分</b>论述只表态无实例；框图缺环节、箭头方向错、无图名</p>
+    </div>
+    <div class="card">
+      <div class="card-h"><span class="num">09</span><h3>人地协调与国家安全</h3><span class="kind">价值类</span></div>
+      <p class="ev"><b>真题</b>2026 20 生态环境法典；2026 16 三川河流域生态与产业；2025 20 种质资源安全；2024 18 保护区「地对人、人对地」</p>
+      <p><b>信号</b>国家战略、生态治理、资源安全、双碳、乡村振兴</p>
+      <p><b>三步</b>先原理（为什么有效）→ 再措施（怎么做）→ 后代价（边界）</p>
+      <p><b>失分</b>措施与原理脱节；只写「可持续发展」四个字</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-no">05</span><h2>北京卷专属给分规则</h2></div>
+  <div class="grade">
+    <div><b>设问动词对照</b>
+      <p><code>指出 / 描述</code>答现象，一行一点，不解释。</p>
+      <p><code>分析 / 说明</code>给因果链，缺一环扣一环的分。</p>
+      <p><code>评价 / 论述</code>先亮态度，再给两条以上依据 + 实例，最后说局限。</p>
+      <p><code>设计 / 绘制</code>可操作、有依据、能落地；框图要有图名、要素、箭头。</p>
+    </div>
+    <div><b>四条给分铁律</b>
+      <p>一是按点给分，同一维度不重复给分，一句话别说三遍。</p>
+      <p>二是材料证据优先于背诵模板，答案里没有材料的地名、数据基本不得分。</p>
+      <p>三是分点、前置关键词、一行一点，阅卷人找点不看文采。</p>
+      <p>四是二选一题只按所选对象评分，两个都写不叠加。</p>
+    </div>
+  </div>
+  <p class="note" style="margin-top:12px">写法模板：一行一点，每点＝结论＋依据（材料或原理）。例：<em>坡地下部集水量更大（结论）；因坡度缓、径流下渗增加，水分向坡脚汇集（依据）。</em></p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-no">06</span><h2>每周自检</h2></div>
+  <div class="check">
+    <ul>
+      <li>本周 15 题限时选择在 25 分钟内完成</li>
+      <li>2 道综合题写完并对照评分细则</li>
+      <li>自己画了 1 张图（框图或统计图），要素齐全</li>
+      <li>错题能说出属于九类动作里的哪一类</li>
+      <li>错因写成「动作问题」，不是「粗心」</li>
+      <li>有 1 条链条能不看资料完整写出来</li>
+      <li>过了教材 1 个「活动 / 案例 / 问题研究」栏</li>
+      <li>作息正常，没有熬夜补作业</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  依据：北京市 2024、2025、2026 年普通高中学业水平等级性考试地理卷试题评析（北京教育考试院及基教研专家）。<br>
+  配套音频：《睡前八分钟：高考地理「纯记忆」底图》（7:52），同目录。
+</footer>
+
+</div>
+<a href="../index.html" style="position:fixed;left:16px;bottom:16px;z-index:99999;display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;background:rgba(28,43,58,.86);color:#ffffff;font:500 13px/1.2 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);" onmouseover="this.style.background='#c8372d'" onmouseout="this.style.background='rgba(28,43,58,.86)'">← 三科首页</a>
+</body>
+</html>

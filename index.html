@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三科闯关总站 · 数学 / 地理 / 语文</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8372d'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' font-weight='700' fill='%23fff8ef' font-family='serif'%3E闯%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f5f2eb; --paper:#fffdf9; --ink:#1c2b3a; --ink2:#3f5060; --muted:#7a828c;
+  --line:#e6e0d4; --cinnabar:#c8372d; --navy:#1f3a5f;
+  --math:#2b4c9a; --math-soft:#edf2ff; --math-line:#d5e0fb;
+  --geo:#1e7a63; --geo-soft:#eaf6f1; --geo-line:#c9e8dc;
+  --chn:#c8372d; --chn-soft:#fdf0ee; --chn-line:#f5d3ce;
+  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; color:var(--ink); font-family:var(--sans); background-color:var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(200,55,45,.05), transparent 32%),
+    radial-gradient(circle at 88% 12%, rgba(31,58,95,.06), transparent 34%),
+    linear-gradient(rgba(28,43,58,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(28,43,58,.025) 1px, transparent 1px);
+  background-size:auto,auto,36px 36px,36px 36px;
+  min-height:100vh; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:48px 24px 64px}
+
+/* Header */
+.hero{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:2px;color:var(--muted);margin-bottom:12px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--cinnabar);display:inline-block}
+h1{font-family:var(--serif);font-size:clamp(30px,4.6vw,46px);line-height:1.2;margin:0 0 12px;letter-spacing:2px;font-weight:700}
+.subtitle{margin:0;color:var(--ink2);font-size:16px;max-width:640px}
+.seal{
+  width:68px;height:68px;border-radius:14px;background:var(--cinnabar);color:#fff8ef;flex:none;
+  display:grid;place-items:center;font-family:var(--serif);font-size:26px;font-weight:700;line-height:1.05;
+  box-shadow:0 8px 22px rgba(200,55,45,.22);transform:rotate(-4deg);text-align:center;padding:6px;
+  border:2px solid rgba(255,248,239,.45);
+}
+
+/* Notice bar */
+.notice{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  background:rgba(255,253,249,.85);border:1px solid var(--line);border-radius:14px;
+  padding:13px 18px;margin-bottom:28px;font-size:14px;color:var(--ink2);
+}
+.notice b{color:var(--ink)}
+.badge-noaccount{
+  background:#eef3ee;color:#246347;border:1px solid #d4e8da;padding:2px 10px;border-radius:999px;
+  font-size:12px;font-weight:600;letter-spacing:.5px;white-space:nowrap;
+}
+
+/* Cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media (max-width:960px){.grid{grid-template-columns:1fr;max-width:620px;margin:0 auto}}
+.card{
+  position:relative;background:var(--paper);border:1px solid var(--line);border-radius:22px;
+  padding:30px 26px 24px;display:flex;flex-direction:column;cursor:pointer;
+  box-shadow:0 6px 24px rgba(28,43,58,.05);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+  overflow:hidden;
+}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--accent)}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(28,43,58,.12);border-color:var(--accent-line)}
+.card.math{--accent:var(--math);--accent-soft:var(--math-soft);--accent-line:var(--math-line)}
+.card.geo{--accent:var(--geo);--accent-soft:var(--geo-soft);--accent-line:var(--geo-line)}
+.card.chn{--accent:var(--chn);--accent-soft:var(--chn-soft);--accent-line:var(--chn-line)}
+.card-main-link{position:absolute;inset:0;z-index:1;border-radius:22px}
+.card:focus-within{outline:3px solid var(--accent-line);outline-offset:3px}
+
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.icon-box{
+  width:68px;height:68px;border-radius:18px;background:var(--accent-soft);border:1px solid var(--accent-line);
+  display:grid;place-items:center;color:var(--accent);
+}
+.subject-pill{
+  font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);
+  border:1px solid var(--accent-line);padding:4px 11px;border-radius:999px;letter-spacing:1px;
+}
+.card h2{font-family:var(--serif);font-size:28px;margin:0 0 4px;letter-spacing:1px}
+.card .en{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.card ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px;font-size:14.5px;color:var(--ink2)}
+.card ul li{display:flex;align-items:flex-start;gap:8px}
+.card ul li::before{content:"✓";color:var(--accent);font-weight:700;flex:none}
+
+.acct{
+  background:#faf8f3;border:1px dashed #ddd5c5;border-radius:12px;padding:10px 13px;
+  font-size:12.5px;color:#6b6457;margin-bottom:20px;line-height:1.6;
+}
+.acct code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f0ece2;padding:1px 6px;border-radius:5px;color:var(--ink);font-size:12px}
+
+.card-foot{margin-top:auto;position:relative;z-index:2}
+.enter-btn{
+  display:flex;align-items:center;justify-content:space-between;width:100%;
+  background:var(--accent);color:#fff;padding:13px 18px;border-radius:12px;font-weight:600;font-size:15px;
+  letter-spacing:1px;transition:filter .2s ease;
+}
+.enter-btn .arrow{font-size:19px;transition:transform .2s ease}
+.card:hover .enter-btn .arrow{transform:translateX(4px)}
+.card:hover .enter-btn{filter:brightness(1.08)}
+
+.extra{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid #f0ece3;font-size:12.5px;color:var(--muted)}
+.extra a{position:relative;z-index:3;color:var(--accent);font-weight:500;padding:2px 0;border-bottom:1px dashed transparent}
+.extra a:hover{border-bottom-color:var(--accent)}
+.extra span{color:var(--muted)}
+
+footer{
+  margin-top:36px;text-align:center;color:var(--muted);font-size:13px;line-height:1.8;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <div class="eyebrow">北京高考 · 自主学习空间</div>
+      <h1>三科闯关总站</h1>
+      <p class="subtitle">数学、地理、语文放在同一个家。想复习哪一科，直接点哪一科。</p>
+    </div>
+    <div class="seal">高考<br>加油</div>
+  </header>
+
+  <div class="notice">
+    <span class="badge-noaccount">不用统一账户</span>
+    <span>总站本身<b>无需登录</b>，点卡片直接进入；三科<b>各自保留原来的独立账号</b>，学习进度、错题本和插旗记录分开保存，互不干扰。</span>
+  </div>
+
+  <main class="grid">
+    <!-- 数学 -->
+    <section class="card math" aria-label="数学">
+      <a class="card-main-link" href="./math/index.html" aria-label="进入数学闯关"></a>
+      <div class="card-top">
+        <div class="icon-box" aria-hidden="true">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 20h18"/><path d="M5 20L17 4l4 16H5z"/><path d="M8.5 20l5-7.5"/><circle cx="17" cy="4" r="1.6"/>
+          </svg>
+        </div>
+        <span class="subject-pill">数学 · 北京卷</span>
+      </div>
+      <h2>阳阳数学闯关岛</h2>
+      <div class="en">Mathematics</div>
+      <ul>
+        <li>北京卷全套 55 关考点闯关</li>
+        <li>每步配晓晓语音讲解，可反复重听</li>
+        <li>插旗标记、错题本、逐关过关记录</li>
+      </ul>
+      <div class="acct">独立账号：登录名 <code>亲爱的阳阳</code>　密码 <code>123456</code><br>账号已预填，直接点“进入闯关”即可。</div>
+      <div class="card-foot">
+        <div class="enter-btn">进入数学 <span class="arrow">→</span></div>
+        <div class="extra">
+          <a href="./math/sprint.html">高考数学 100 天冲刺作战室 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 地理 -->
+    <section class="card geo" aria-label="地理">
+      <a class="card-main-link" href="./geography/index.html" aria-label="进入地理闯关"></a>
+      <div class="card-top">
+        <div class="icon-box" aria-hidden="true">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/><path d="M4.8 6.5c2 1.5 4.3 2.2 7.2 2.2s5.2-.7 7.2-2.2"/>
+          </svg>
+        </div>
+        <span class="subject-pill">地理 · 北京卷</span>
+      </div>
+      <h2>地理闯关</h2>
+      <div class="en">Geography</div>
+      <ul>
+        <li>完整版九大关，覆盖北京卷核心专题</li>
+        <li>知识点精讲、错题待突破自动归集</li>
+        <li>学习日志与掌握度档案逐日记录</li>
+      </ul>
+      <div class="acct">独立账号：登录名 <code>亲爱的阳阳</code>　密码 <code>123456</code><br>支持另建多个学生账号，各自存档。</div>
+      <div class="card-foot">
+        <div class="enter-btn">进入地理 <span class="arrow">→</span></div>
+        <div class="extra">
+          <a href="./geography/handbook.html">2027 地理冲刺手册（北京卷）→</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 语文 -->
+    <section class="card chn" aria-label="语文">
+      <a class="card-main-link" href="./chinese/index.html" aria-label="进入语文名著闯关"></a>
+      <div class="card-top">
+        <div class="icon-box" aria-hidden="true">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 6.5C10 4.8 7 4.5 3 5v14c4-.5 7-.2 9 1.5 2-1.7 5-2 9-1.5V5c-4-.5-7-.2-9 1.5z"/><path d="M12 6.5v14"/>
+          </svg>
+        </div>
+        <span class="subject-pill">语文 · 名著</span>
+      </div>
+      <h2>名著闯关</h2>
+      <div class="en">Chinese Literature</div>
+      <ul>
+        <li>红楼梦、乡土中国等十关精练</li>
+        <li>人物双面、判词速记、微写作与大作文素材</li>
+        <li>内置 10 段配套「听学」音频，点开即听</li>
+      </ul>
+      <div class="acct">独立账号：登录名 <code>亲爱的阳阳</code>　密码 <code>123456</code><br>每账号独立保存进度、错题本与档案。</div>
+      <div class="card-foot">
+        <div class="enter-btn">进入语文 <span class="arrow">→</span></div>
+        <div class="extra">
+          <span>10 大关卡 + 听学音频 + 答题模板</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    提示：各科进度保存在当前设备的浏览器本地；换电脑或换浏览器可使用各科页面内的「导出 / 导入档案」备份恢复。<br>
+    数学、地理、语文三科各自独立，不共用账号，也不用先登录总站。
+  </footer>
+</div>
+</body>
+</html>
